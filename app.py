@@ -502,7 +502,7 @@ def page_prediksi():
 
 
 def page_uji():
-    head("Uji Coba Model", "Masukkan kondisi ruas jalan, lalu lihat tingkat kemacetan yang diprediksi model.")
+    head("Uji Coba Model", "Masukkan data kondisi ruas jalan sendiri, tekan Klasifikasi, lalu lihat tingkat kemacetan yang diprediksi model.")
     model = load_model()
     if model is None:
         return missing("rf_traffic_model.joblib")
@@ -511,9 +511,6 @@ def page_uji():
     pr = load_preds()
     features = META.get("features", FEATURES)
     ub = {k: v for k, v in META.get("preprocessing", {}).get("upper_bounds", {}).items() if v is not None}
-
-    for f in features:
-        st.session_state.setdefault(f"in_{f}", float(prof.loc["Moderate", f]) if prof is not None else 40.0)
 
     def apply(vals, truth=None):
         for f, v in zip(features, vals):
@@ -535,47 +532,74 @@ def page_uji():
     if pr is not None:
         b[4].button("Ambil dari data uji", on_click=apply_random, width="stretch")
 
+    def clear():
+        for f in features:
+            st.session_state[f"in_{f}"] = None
+        st.session_state["hasil"] = None
+        st.session_state["truth"] = None
+
     form, out = st.columns([1.2, 1], gap="large")
     vals, outside = {}, []
     with form:
+        st.markdown("**Data yang akan diklasifikasikan**")
         g = st.columns(2)
         for i, f in enumerate(features):
             nm, un = FLABEL[f]
+            kw = dict(min_value=0.0, step=1.0, key=f"in_{f}", value=None, placeholder=f"Masukkan angka ({un})")
             hi = ub.get(f)
-            kw = dict(min_value=0.0, step=1.0, key=f"in_{f}")
             if hi is not None:
                 kw["max_value"] = float(hi)
+            lo_d = hi_d = None
             if desc is not None and f in desc.index:
                 lo_d, hi_d = max(0.0, float(desc.loc[f, "min"])), float(desc.loc[f, "max"])
                 kw["help"] = f"Rentang data latih: {lo_d:,.2f} – {hi_d:,.2f}"
             vals[f] = g[i % 2].number_input(f"{nm} ({un})", **kw)
-            if desc is not None and f in desc.index and not (lo_d <= vals[f] <= hi_d):
+            if vals[f] is not None and lo_d is not None and not (lo_d <= vals[f] <= hi_d):
                 outside.append(nm)
-    X = pd.DataFrame([vals])[features]
-    proba = model.predict_proba(X)[0]
-    classes = list(model.classes_)
-    labels = META.get("label_order", CLASSES)
-    if all(isinstance(c, (int, np.integer)) for c in classes):
-        classes = [labels[int(c)] for c in classes]
-    top = classes[int(proba.argmax())]
+        bt = st.columns(2)
+        go_btn = bt[0].button("Klasifikasi", type="primary", width="stretch")
+        bt[1].button("Kosongkan isian", on_click=clear, width="stretch")
+
+    cur = tuple(vals[f] for f in features)
+    filled = all(v is not None for v in cur)
     with out:
-        st.markdown(
-            f'<div class="result" style="background:{COLORS.get(top, INK)}"><small>Prediksi tingkat kemacetan</small>'
-            f'<h2>{top} · {ID_NAME.get(top, "")}</h2><small>Keyakinan model {proba.max() * 100:.1f}%</small></div>',
-            unsafe_allow_html=True)
-        d = pd.DataFrame({"Kelas": classes, "Probabilitas": proba * 100})
-        fig = px.bar(d, x="Probabilitas", y="Kelas", orientation="h", color="Kelas", color_discrete_map=COLORS,
-                     category_orders={"Kelas": CLASSES}, text=d["Probabilitas"].map("{:.1f}%".format))
-        fig.update_layout(showlegend=False)
-        fig.update_xaxes(range=[0, 108], title=None)
-        fig.update_yaxes(autorange="reversed", title=None)
-        show(fig, 250)
-        truth = st.session_state.get("truth")
-        if truth and truth[0] == tuple(round(vals[f], 2) for f in features):
-            st.success(f"Label sebenarnya pada baris data uji ini: {truth[1]}")
-        if outside:
-            st.warning("Di luar rentang data latih: " + ", ".join(outside) + ". Interpretasikan dengan hati-hati.")
-        note("Model memakai pipeline yang sama dengan saat pelatihan: nilai negatif dibatasi ke 0 dan okupansi maksimal 100%.")
+        if go_btn:
+            if filled:
+                X = pd.DataFrame([vals])[features]
+                st.session_state["hasil"] = {"cur": cur, "proba": model.predict_proba(X)[0], "outside": list(outside)}
+            else:
+                st.session_state["hasil"] = None
+                st.warning("Lengkapi keenam isian terlebih dahulu.")
+        h = st.session_state.get("hasil")
+        if h and h["cur"] == cur:
+            proba = h["proba"]
+            classes = list(model.classes_)
+            labels = META.get("label_order", CLASSES)
+            if all(isinstance(c, (int, np.integer)) for c in classes):
+                classes = [labels[int(c)] for c in classes]
+            top = classes[int(proba.argmax())]
+            st.markdown(
+                f'<div class="result" style="background:{COLORS.get(top, INK)}"><small>Hasil klasifikasi</small>'
+                f'<h2>{top} · {ID_NAME.get(top, "")}</h2><small>Keyakinan model {proba.max() * 100:.1f}%</small></div>',
+                unsafe_allow_html=True)
+            d = pd.DataFrame({"Kelas": classes, "Probabilitas": proba * 100})
+            fig = px.bar(d, x="Probabilitas", y="Kelas", orientation="h", color="Kelas", color_discrete_map=COLORS,
+                         category_orders={"Kelas": CLASSES}, text=d["Probabilitas"].map("{:.1f}%".format))
+            fig.update_layout(showlegend=False)
+            fig.update_xaxes(range=[0, 108], title=None)
+            fig.update_yaxes(autorange="reversed", title=None)
+            show(fig, 250)
+            truth = st.session_state.get("truth")
+            if truth and truth[0] == tuple(round(v, 2) for v in cur):
+                st.success(f"Label sebenarnya pada baris data uji ini: {truth[1]}")
+            if h["outside"]:
+                st.warning("Di luar rentang data latih: " + ", ".join(h["outside"]) + ". Interpretasikan dengan hati-hati.")
+            note("Pipeline sama seperti saat pelatihan: nilai negatif dibatasi ke 0 dan okupansi maksimal 100%.")
+        elif h:
+            st.info("Isian sudah diubah. Tekan Klasifikasi lagi untuk memperbarui hasil.")
+        elif not go_btn:
+            st.markdown('<div class="note">Isi keenam data di sebelah kiri, lalu tekan <b>Klasifikasi</b>. '
+                        'Hasil akan tampil di sini.</div>', unsafe_allow_html=True)
 
     st.divider()
     st.subheader("Prediksi massal dari CSV")
