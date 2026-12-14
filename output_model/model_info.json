@@ -1,0 +1,298 @@
+{
+  "dibuat_pada": "2026-12-14T06:44:28",
+  "nama_model": "Random Forest (Pipeline: SimpleImputer median + RandomForestClassifier)",
+  "judul": "Klasifikasi Tingkat Kemacetan Lalu Lintas Menggunakan Random Forest",
+  "path_model_terbaik": "/content/drive/MyDrive/Machine Learning/output_model/best_model_random_forest.joblib",
+  "folder_output": "/content/drive/MyDrive/Machine Learning/output_model",
+  "versi_library": {
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "scikit-learn": "1.6.1",
+    "pandas": "2.2.3",
+    "numpy": "2.4.6",
+    "joblib": "1.6.0"
+  },
+  "target": "label",
+  "kelas": [
+    "Free-flow",
+    "Gridlock",
+    "Heavy",
+    "Moderate"
+  ],
+  "info_kelas": {
+    "Free-flow": {
+      "urutan": 1,
+      "nama_id": "Lancar",
+      "warna": "#2E9E5B"
+    },
+    "Gridlock": {
+      "urutan": 4,
+      "nama_id": "Macet Total",
+      "warna": "#C0392B"
+    },
+    "Heavy": {
+      "urutan": 3,
+      "nama_id": "Padat",
+      "warna": "#E8743B"
+    },
+    "Moderate": {
+      "urutan": 2,
+      "nama_id": "Sedang",
+      "warna": "#F2B134"
+    }
+  },
+  "fitur": [
+    "avg_speed_kmph",
+    "density_veh_per_km",
+    "avg_wait_time_s",
+    "occupancy_pct",
+    "flow_veh_per_hr",
+    "queue_length_veh"
+  ],
+  "info_fitur": {
+    "avg_speed_kmph": {
+      "nama": "Kecepatan rata-rata",
+      "satuan": "km/jam"
+    },
+    "density_veh_per_km": {
+      "nama": "Kepadatan kendaraan",
+      "satuan": "kendaraan/km"
+    },
+    "avg_wait_time_s": {
+      "nama": "Waktu tunggu rata-rata",
+      "satuan": "detik"
+    },
+    "occupancy_pct": {
+      "nama": "Okupansi jalan",
+      "satuan": "%"
+    },
+    "flow_veh_per_hr": {
+      "nama": "Arus kendaraan",
+      "satuan": "kendaraan/jam"
+    },
+    "queue_length_veh": {
+      "nama": "Panjang antrean",
+      "satuan": "kendaraan"
+    }
+  },
+  "jumlah_data": {
+    "total": 195714,
+    "training": 156571,
+    "testing": 39143,
+    "persen_training": 80.0,
+    "persen_testing": 20.0
+  },
+  "parameter_model": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "class_weight": null,
+    "criterion": "gini",
+    "max_depth": null,
+    "max_features": "sqrt",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 1,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 100,
+    "n_jobs": -1,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "median_imputasi_training": {
+    "avg_speed_kmph": 43.71,
+    "density_veh_per_km": 31.9,
+    "avg_wait_time_s": 21.97,
+    "occupancy_pct": 41.63,
+    "flow_veh_per_hr": 1474.3,
+    "queue_length_veh": 11.04
+  },
+  "rentang_fitur_training": {
+    "avg_speed_kmph": {
+      "min": 1.03,
+      "max": 77.97,
+      "mean": 40.11492179266914,
+      "median": 43.71
+    },
+    "density_veh_per_km": {
+      "min": 1.1,
+      "max": 101.2,
+      "mean": 42.52737946362992,
+      "median": 31.9
+    },
+    "avg_wait_time_s": {
+      "min": 0.0,
+      "max": 137.87,
+      "mean": 41.56609125168753,
+      "median": 21.97
+    },
+    "occupancy_pct": {
+      "min": 1.39,
+      "max": 103.49,
+      "mean": 48.631152640016346,
+      "median": 41.63
+    },
+    "flow_veh_per_hr": {
+      "min": 41.12,
+      "max": 2153.18,
+      "mean": 1217.407264946893,
+      "median": 1474.3
+    },
+    "queue_length_veh": {
+      "min": 0.0,
+      "max": 72.99,
+      "mean": 20.630984635664966,
+      "median": 11.04
+    }
+  },
+  "metrik_testing": {
+    "Accuracy": 0.9905985744577575,
+    "Precision Macro": 0.9904781563826889,
+    "Recall Macro": 0.9907222694773045,
+    "F1-score Macro": 0.9905943185416549,
+    "Precision Weighted": 0.9905995849045461,
+    "Recall Weighted": 0.9905985744577575,
+    "F1-score Weighted": 0.990593479181229,
+    "Balanced Accuracy": 0.9907222694773045,
+    "ROC-AUC Macro (OvR)": 0.9946611621652013,
+    "Log Loss": 0.21686922501078665
+  },
+  "training_vs_testing": [
+    {
+      "metrik": "Accuracy",
+      "training": 0.9999552918484266,
+      "testing": 0.9905985744577575,
+      "selisih_train_test": 0.009356717390669123
+    },
+    {
+      "metrik": "Macro Precision",
+      "training": 0.9999562498769461,
+      "testing": 0.9904781563826889,
+      "selisih_train_test": 0.009478093494257211
+    },
+    {
+      "metrik": "Macro Recall",
+      "training": 0.999955109956365,
+      "testing": 0.9907222694773045,
+      "selisih_train_test": 0.009232840479060589
+    },
+    {
+      "metrik": "Macro F1-score",
+      "training": 0.9999556793524991,
+      "testing": 0.9905943185416549,
+      "selisih_train_test": 0.009361360810844155
+    }
+  ],
+  "confusion_matrix": {
+    "urutan_kelas": [
+      "Free-flow",
+      "Gridlock",
+      "Heavy",
+      "Moderate"
+    ],
+    "jumlah": [
+      [
+        11511,
+        0,
+        0,
+        51
+      ],
+      [
+        0,
+        7252,
+        37,
+        0
+      ],
+      [
+        0,
+        80,
+        9355,
+        53
+      ],
+      [
+        100,
+        0,
+        47,
+        10657
+      ]
+    ],
+    "proporsi_per_baris": [
+      [
+        0.9955889984431759,
+        0.0,
+        0.0,
+        0.0044110015568240785
+      ],
+      [
+        0.0,
+        0.9949238578680203,
+        0.005076142131979695,
+        0.0
+      ],
+      [
+        0.0,
+        0.008431703204047217,
+        0.9859822934232715,
+        0.005586003372681282
+      ],
+      [
+        0.009255831173639394,
+        0.0,
+        0.004350240651610515,
+        0.9863939281747501
+      ]
+    ]
+  },
+  "feature_importance": [
+    {
+      "fitur": "flow_veh_per_hr",
+      "importance": 0.24203083865633304
+    },
+    {
+      "fitur": "avg_speed_kmph",
+      "importance": 0.22124764365726235
+    },
+    {
+      "fitur": "occupancy_pct",
+      "importance": 0.1907955824443666
+    },
+    {
+      "fitur": "density_veh_per_km",
+      "importance": 0.16629824960813097
+    },
+    {
+      "fitur": "avg_wait_time_s",
+      "importance": 0.1053330036409993
+    },
+    {
+      "fitur": "queue_length_veh",
+      "importance": 0.0742946819929076
+    }
+  ],
+  "jumlah_prediksi_benar": 38775,
+  "jumlah_prediksi_salah": 368,
+  "catatan_penting": "Label kemacetan kemungkinan dibentuk dari aturan pada fitur arus kendaraan. Skor tinggi menunjukkan kemampuan model mereproduksi label dataset ini, bukan jaminan akurasi pada ruas jalan atau waktu yang benar-benar baru. Prediksi dengan nilai di luar rentang data training harus ditafsirkan hati-hati.",
+  "file_output": {
+    "best_model": "/content/drive/MyDrive/Machine Learning/output_model/best_model_random_forest.joblib",
+    "model_info": "/content/drive/MyDrive/Machine Learning/output_model/model_info.json",
+    "metrics": "/content/drive/MyDrive/Machine Learning/output_model/metrics.csv",
+    "train_vs_test": "/content/drive/MyDrive/Machine Learning/output_model/train_vs_test.csv",
+    "classification_report": "/content/drive/MyDrive/Machine Learning/output_model/classification_report.csv",
+    "confusion_matrix": "/content/drive/MyDrive/Machine Learning/output_model/confusion_matrix.csv",
+    "confusion_matrix_normalized": "/content/drive/MyDrive/Machine Learning/output_model/confusion_matrix_normalized.csv",
+    "feature_importance": "/content/drive/MyDrive/Machine Learning/output_model/feature_importance.csv",
+    "feature_ranges": "/content/drive/MyDrive/Machine Learning/output_model/feature_ranges.csv",
+    "class_summary": "/content/drive/MyDrive/Machine Learning/output_model/class_summary.csv",
+    "feature_stats_per_class": "/content/drive/MyDrive/Machine Learning/output_model/feature_stats_per_class.csv",
+    "predictions_test": "/content/drive/MyDrive/Machine Learning/output_model/predictions_test.csv",
+    "wrong_predictions": "/content/drive/MyDrive/Machine Learning/output_model/wrong_predictions.csv",
+    "dashboard_data_sample": "/content/drive/MyDrive/Machine Learning/output_model/dashboard_data_sample.csv",
+    "requirements": "/content/drive/MyDrive/Machine Learning/output_model/requirements_dashboard.txt",
+    "load_example": "/content/drive/MyDrive/Machine Learning/output_model/contoh_memuat_model.py",
+    "zip_package": "/content/drive/MyDrive/Machine Learning/output_model/paket_dashboard.zip"
+  }
+}

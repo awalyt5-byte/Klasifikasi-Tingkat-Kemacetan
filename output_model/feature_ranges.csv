@@ -1,0 +1,7 @@
+fitur,nama,satuan,min,max,mean,median,std
+avg_speed_kmph,Kecepatan rata-rata,km/jam,1.03,77.97,40.11492179266914,43.71,23.682184890195163
+density_veh_per_km,Kepadatan kendaraan,kendaraan/km,1.1,101.2,42.52737946362992,31.9,29.326391417409354
+avg_wait_time_s,Waktu tunggu rata-rata,detik,0.0,137.87,41.56609125168753,21.97,41.238726400206154
+occupancy_pct,Okupansi jalan,%,1.39,103.49,48.631152640016346,41.63,31.318986809477057
+flow_veh_per_hr,Arus kendaraan,kendaraan/jam,41.12,2153.18,1217.407264946893,1474.3,693.2165171233677
+queue_length_veh,Panjang antrean,kendaraan,0.0,72.99,20.630984635664966,11.04,20.79358012198324

@@ -1,0 +1,7 @@
+fitur,nama,satuan,importance,median_imputasi_training
+flow_veh_per_hr,Arus kendaraan,kendaraan/jam,0.24203083865633304,1474.3
+avg_speed_kmph,Kecepatan rata-rata,km/jam,0.22124764365726235,43.71
+occupancy_pct,Okupansi jalan,%,0.1907955824443666,41.63
+density_veh_per_km,Kepadatan kendaraan,kendaraan/km,0.16629824960813097,31.9
+avg_wait_time_s,Waktu tunggu rata-rata,detik,0.1053330036409993,21.97
+queue_length_veh,Panjang antrean,kendaraan,0.0742946819929076,11.04

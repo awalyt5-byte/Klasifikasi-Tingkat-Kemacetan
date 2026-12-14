@@ -1,0 +1,11 @@
+metrik,nilai,arah_penilaian
+Accuracy,0.9905985744577575,Lebih besar lebih baik
+Precision Macro,0.9904781563826889,Lebih besar lebih baik
+Recall Macro,0.9907222694773045,Lebih besar lebih baik
+F1-score Macro,0.9905943185416549,Lebih besar lebih baik
+Precision Weighted,0.9905995849045461,Lebih besar lebih baik
+Recall Weighted,0.9905985744577575,Lebih besar lebih baik
+F1-score Weighted,0.990593479181229,Lebih besar lebih baik
+Balanced Accuracy,0.9907222694773045,Lebih besar lebih baik
+ROC-AUC Macro (OvR),0.9946611621652013,Lebih besar lebih baik
+Log Loss,0.21686922501078665,Lebih kecil lebih baik

@@ -1,0 +1,5 @@
+kelas,nama_id,warna,urutan_keparahan,jumlah_total,jumlah_train,jumlah_test,persen_total
+Free-flow,Lancar,#2E9E5B,1,57812,46250,11562,29.539021224848504
+Moderate,Sedang,#F2B134,2,54018,43214,10804,27.600478248873355
+Heavy,Padat,#E8743B,3,47440,37952,9488,24.239451444454662
+Gridlock,Macet Total,#C0392B,4,36444,29155,7289,18.621049081823475
