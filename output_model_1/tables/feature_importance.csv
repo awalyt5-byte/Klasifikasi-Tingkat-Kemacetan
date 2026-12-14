@@ -1,0 +1,7 @@
+feature,importance_impurity,importance_permutation,permutation_std
+flow_veh_per_hr,0.24272614850942767,0.0,0.0
+avg_speed_kmph,0.21310634314918112,0.0,0.0
+occupancy_pct,0.16838367140914606,0.0,0.0
+density_veh_per_km,0.14794657774538894,0.0,0.0
+avg_wait_time_s,0.11980529183774019,0.0,0.0
+queue_length_veh,0.1080319673491161,0.0,0.0

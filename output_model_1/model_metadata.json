@@ -1,0 +1,116 @@
+{
+  "task": "Klasifikasi tingkat kemacetan lalu lintas (VANET)",
+  "algorithm": "RandomForestClassifier (dalam sklearn Pipeline dengan SimpleImputer median)",
+  "target": "label",
+  "label_order": [
+    "Free-flow",
+    "Moderate",
+    "Heavy",
+    "Gridlock"
+  ],
+  "label_to_id": {
+    "Free-flow": 0,
+    "Moderate": 1,
+    "Heavy": 2,
+    "Gridlock": 3
+  },
+  "features": [
+    "avg_speed_kmph",
+    "density_veh_per_km",
+    "avg_wait_time_s",
+    "occupancy_pct",
+    "flow_veh_per_hr",
+    "queue_length_veh"
+  ],
+  "preprocessing": {
+    "steps": [
+      "imputer median",
+      "clip batas fisik (np.clip)",
+      "StandardScaler"
+    ],
+    "lower_bounds": {
+      "avg_speed_kmph": 0.0,
+      "density_veh_per_km": 0.0,
+      "avg_wait_time_s": 0.0,
+      "occupancy_pct": 0.0,
+      "flow_veh_per_hr": 0.0,
+      "queue_length_veh": 0.0
+    },
+    "upper_bounds": {
+      "avg_speed_kmph": null,
+      "density_veh_per_km": null,
+      "avg_wait_time_s": null,
+      "occupancy_pct": 100.0,
+      "flow_veh_per_hr": null,
+      "queue_length_veh": null
+    },
+    "data_quality": {
+      "rows_awal": 195714,
+      "duplikat_dihapus": 0,
+      "label_kosong_dibuang": 0,
+      "fitur_kosong": 0,
+      "rows_akhir": 195714
+    }
+  },
+  "excluded_columns": {
+    "timestamp": "label sangat terkait waktu pengambilan data",
+    "road_segment_id": "ID dengan 500 nilai, risiko menghafal"
+  },
+  "split": {
+    "train": 156571,
+    "test": 39143,
+    "test_size": 0.2,
+    "stratified": true,
+    "random_state": 42
+  },
+  "best_params": {
+    "n_estimators": 60,
+    "min_samples_split": 5,
+    "min_samples_leaf": 10,
+    "max_features": "log2",
+    "max_depth": 16,
+    "class_weight": null
+  },
+  "metrics_test": {
+    "accuracy": 0.9903175535855708,
+    "balanced_accuracy": 0.9904359505541815,
+    "precision_macro": 0.9901989910737992,
+    "recall_macro": 0.9904359505541815,
+    "f1_macro": 0.9903112453517111,
+    "f1_weighted": 0.9903119713418931,
+    "mcc": 0.9869755793803121,
+    "cohen_kappa_quadratic": 0.9959076544642256,
+    "roc_auc_ovr_macro": 0.9957621942021266,
+    "log_loss": 0.0600493758611352
+  },
+  "metrics_train": {
+    "accuracy": 0.9899215052595947,
+    "balanced_accuracy": 0.9899939215015533,
+    "precision_macro": 0.9898595801112364,
+    "recall_macro": 0.9899939215015533,
+    "f1_macro": 0.9899224563974183,
+    "f1_weighted": 0.9899166375366886,
+    "mcc": 0.9864413904843864,
+    "cohen_kappa_quadratic": 0.9957386151868303,
+    "roc_auc_ovr_macro": 0.9998834258332683,
+    "log_loss": 0.04153475066079471
+  },
+  "cv_macro_f1_train_folds": 0.9899224576459072,
+  "robustness": {
+    "Blocked time CV (blok waktu baru)": {
+      "accuracy_mean": 0.9900142099434253,
+      "macro_f1_mean": 0.9899544290598414
+    },
+    "GroupKFold (ruas jalan baru)": {
+      "accuracy_mean": 0.9900007071735053,
+      "macro_f1_mean": 0.9900002352573658
+    }
+  },
+  "environment": {
+    "python": "3.13.18",
+    "scikit_learn": "1.6.1",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "joblib": "1.6.0"
+  }
+}

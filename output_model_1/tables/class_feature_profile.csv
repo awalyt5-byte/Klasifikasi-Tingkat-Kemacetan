@@ -1,0 +1,5 @@
+label,avg_speed_kmph,density_veh_per_km,avg_wait_time_s,occupancy_pct,flow_veh_per_hr,queue_length_veh
+Free-flow,69.888,10.084,5.078,10.142,1997.7,2.037
+Moderate,45.155,29.937,19.999,39.853,1501.55,9.991
+Heavy,24.959,60.116,50.404,70.048,797.791,25.2
+Gridlock,5.135,89.782,119.507,94.844,104.529,59.761

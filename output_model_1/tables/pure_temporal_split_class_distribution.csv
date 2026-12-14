@@ -1,0 +1,5 @@
+label,train (80% waktu awal),test (20% waktu akhir)
+Free-flow,57812,0
+Moderate,54009,9
+Heavy,44523,2917
+Gridlock,227,36217

@@ -1,0 +1,5 @@
+Salin dari Google Drive (Machine Learning/output_model_1) ke folder ini:
+- rf_traffic_model.joblib, model_metadata.json, predictions_all.csv
+- dashboard_hourly_counts.csv, dashboard_segment_accuracy_test.csv, dashboard_segment_summary.csv, dashboard_timeseries.csv
+- folder tables/ (seluruh isinya)
+Folder figures/ tidak perlu diunggah. Hapus file ini setelah selesai.

@@ -1,0 +1,7 @@
+feature,n_outlier_iqr,persen
+avg_speed_kmph,0,0.0
+density_veh_per_km,0,0.0
+avg_wait_time_s,14948,7.64
+occupancy_pct,0,0.0
+flow_veh_per_hr,0,0.0
+queue_length_veh,11109,5.68

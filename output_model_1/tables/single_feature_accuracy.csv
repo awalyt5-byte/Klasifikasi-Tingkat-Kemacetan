@@ -1,0 +1,7 @@
+feature,single_feature_accuracy
+flow_veh_per_hr,0.9903175535855708
+occupancy_pct,0.9903175535855708
+density_veh_per_km,0.9902920062335538
+avg_speed_kmph,0.9902920062335538
+queue_length_veh,0.9899854380093503
+avg_wait_time_s,0.9894744909690111
